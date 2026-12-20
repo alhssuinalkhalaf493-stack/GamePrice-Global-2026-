@@ -1,6 +1,7 @@
 {
   "name": "gamescope",
   "version": "1.0.0",
+  "description": "Game discovery platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
