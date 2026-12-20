@@ -2,165 +2,372 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameScope - اكتشف الألعاب</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090d16;color:#fff;
- font-family:Arial,Tahoma,sans-serif;
-}
-header{
- padding:20px 6%;background:#101827;
- border-bottom:1px solid #26334b;
- display:flex;justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:26px;font-weight:bold;color:#8295ff}
-.logo span{color:white}
-nav{color:#aab5cc;font-size:14px}
-.hero{
- padding:65px 6%;
- background:linear-gradient(130deg,#182957,#090d16 75%);
-}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero p{color:#b2bdd2;line-height:1.8}
-.search{display:flex;gap:10px;max-width:600px;margin-top:25px}
-input,select{
- background:#151f32;color:white;
- border:1px solid #35435e;border-radius:8px;
- padding:14px;font-size:15px;
-}
-input{flex:1;min-width:0}
-button{
- background:#7185ff;color:white;border:0;
- border-radius:8px;padding:14px 23px;
- font-weight:bold;cursor:pointer;
-}
-button:hover{background:#8798ff}
-main{padding:30px 6%}
-.heading{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:20px;
-}
-.heading h2{font-size:23px}
-.filters{display:flex;gap:10px;flex-wrap:wrap}
-select{padding:11px}
-.status{
- color:#aab5cc;background:#111a2a;
- border:1px solid #26334b;border-radius:10px;
- padding:18px;margin-top:22px;line-height:1.8;
-}
-.games{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
- gap:16px;margin-top:20px;
-}
-.card{
- background:#131d2d;border:1px solid #26334b;
- border-radius:10px;padding:18px;
-}
-footer{
- margin-top:60px;padding:25px;text-align:center;
- border-top:1px solid #26334b;color:#8793aa;
-}
-@media(max-width:550px){
- .hero h1{font-size:28px}
- .search{flex-direction:column}
- header{padding:18px 5%}
- main,.hero{padding-left:5%;padding-right:5%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>GameScope | اكتشف عالم الألعاب</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #090b12;
+      color: #f4f5fa;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #202333;
+      background: #0d101a;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      color: #8b7cff;
+    }
+
+    .tag {
+      color: #9298aa;
+      font-size: 13px;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1100px;
+      margin: 45px auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .hero p { color: #9298aa; }
+
+    .search {
+      display: flex;
+      gap: 10px;
+      max-width: 700px;
+      margin: 25px auto;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #30354b;
+      background: #151927;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus { border-color: #8b7cff; }
+
+    button {
+      padding: 0 25px;
+      border: 0;
+      border-radius: 12px;
+      background: #7565ee;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    #status {
+      text-align: center;
+      color: #aab0c2;
+      margin: 25px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #141827;
+      border: 1px solid #272d42;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #7565ee;
+    }
+
+    .cover {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      background: #202538;
+      display: block;
+    }
+
+    .details { padding: 17px; }
+
+    .details h2 {
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+
+    .description {
+      color: #aab0c2;
+      font-size: 13px;
+      line-height: 1.7;
+      min-height: 65px;
+    }
+
+    .ratings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .rating {
+      padding: 10px;
+      border-radius: 9px;
+      background: #20263a;
+      font-size: 12px;
+      color: #b9bfd1;
+    }
+
+    .rating strong {
+      display: block;
+      color: #a797ff;
+      font-size: 19px;
+      margin-top: 5px;
+    }
+
+    .platforms {
+      color: #c5c9d7;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .links {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: #c5baff;
+      background: #292546;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .release {
+      color: #9298aa;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      margin-top: 55px;
+      border-top: 1px solid #202333;
+      color: #9298aa;
+      font-size: 12px;
+    }
+
+    footer a { color: #a797ff; }
+
+    @media(max-width: 550px) {
+      .hero h1 { font-size: 27px; }
+      .search { flex-direction: column; }
+      button { padding: 15px; }
+      .cover { height: 260px; }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">Game<span>Scope</span></div>
- <nav>اكتشف الألعاب | المنصات | التقييمات</nav>
+  <div class="logo">GameScope</div>
+  <div class="tag">اكتشف لعبتك القادمة</div>
 </header>
 
-<section class="hero">
- <h1>عالم الألعاب بين يديك</h1>
- <p>اكتشف الألعاب، شاهد تقييمات اللاعبين والنقاد، وتعرّف على المتاجر التي توفرها.</p>
-
- <div class="search">
-  <input id="query" type="search" placeholder="اكتب اسم اللعبة...">
-  <button id="searchBtn">بحث</button>
- </div>
-</section>
-
 <main>
- <div class="heading">
-  <h2>استكشف الألعاب</h2>
- </div>
 
- <div class="filters">
-  <select id="platform">
-   <option value="">كل المنصات</option>
-   <option>Steam</option>
-   <option>PlayStation</option>
-   <option>Xbox</option>
-   <option>Epic Games</option>
-   <option>Nintendo</option>
-   <option>GOG</option>
-   <option>EA</option>
-   <option>Ubisoft</option>
-   <option>Battle.net</option>
-  </select>
- </div>
+  <section class="hero">
+    <h1>عالم الألعاب بين يديك</h1>
+    <p>ابحث عن لعبتك واكتشف تقييماتها ومنصاتها.</p>
 
- <div class="status" id="status">
-  مرحبًا بك في GameScope. اكتب اسم لعبة للبحث.
-  <br>
-  سيتم عرض بيانات الألعاب بعد ربط قاعدة بيانات حقيقية.
- </div>
+    <form class="search" id="searchForm">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="اكتب اسم اللعبة..."
+        required
+      >
+      <button id="searchButton" type="submit">بحث</button>
+    </form>
+  </section>
 
- <div class="games" id="games"></div>
+  <div id="status">ابحث عن لعبة للبدء 🎮</div>
+
+  <section class="grid" id="results"></section>
+
 </main>
 
-<footer>GameScope © 2026</footer>
+<footer>
+  بيانات الألعاب مقدمة من
+  <a href="https://www.igdb.com/" target="_blank" rel="noopener">IGDB</a>
+  · GameScope
+</footer>
 
 <script>
-const query=document.getElementById("query");
-const statusBox=document.getElementById("status");
-const games=document.getElementById("games");
+  const form = document.getElementById("searchForm");
+  const input = document.getElementById("searchInput");
+  const button = document.getElementById("searchButton");
+  const status = document.getElementById("status");
+  const results = document.getElementById("results");
 
-async function searchGames(){
- const name=query.value.trim();
-
- if(!name){
-  statusBox.textContent="اكتب اسم اللعبة أولاً.";
-  return;
- }
-
- statusBox.textContent="جاري البحث عن: "+name;
- games.innerHTML="";
-
- try{
-  const response=await fetch(
-   "/api/search?q="+encodeURIComponent(name)
-  );
-
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.message||"تعذر البحث");
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
   }
 
-  statusBox.textContent=
-   "الخادم متصل، لكن قاعدة بيانات الألعاب لم تُربط بعد.";
- }catch(error){
-  statusBox.textContent="حدث خطأ: "+error.message;
- }
-}
+  function renderGame(game) {
+    const cover = game.cover
+      ? `<img class="cover" src="${escapeHTML(game.cover)}"
+           alt="${escapeHTML(game.name)}"
+           loading="lazy">`
+      : `<div class="cover"></div>`;
 
-document.getElementById("searchBtn")
- .addEventListener("click",searchGames);
+    const platforms = game.platforms?.length
+      ? game.platforms.map(escapeHTML).join("، ")
+      : "غير متوفر";
 
-query.addEventListener("keydown",event=>{
- if(event.key==="Enter")searchGames();
-});
+    const playerRating = game.playerRating != null
+      ? Number(game.playerRating).toFixed(1) + "/100"
+      : "غير متوفر";
+
+    const criticRating = game.criticRating != null
+      ? Number(game.criticRating).toFixed(1) + "/100"
+      : "غير متوفر";
+
+    const websites = (game.websites || [])
+      .filter(site => site.url && /^https?:\/\//i.test(site.url))
+      .map(site =>
+        `<a href="${escapeHTML(site.url)}"
+            target="_blank" rel="noopener noreferrer">
+            زيارة الموقع
+         </a>`
+      ).join("");
+
+    return `
+      <article class="card">
+        ${cover}
+
+        <div class="details">
+          <h2>${escapeHTML(game.name)}</h2>
+
+          <div class="description">
+            ${escapeHTML(game.summary || "لا يوجد وصف متاح لهذه اللعبة.")}
+          </div>
+
+          <div class="ratings">
+            <div class="rating">
+              تقييم اللاعبين
+              <strong>${playerRating}</strong>
+              <small>${game.playerRatingCount || 0} تقييم</small>
+            </div>
+
+            <div class="rating">
+              تقييم النقاد
+              <strong>${criticRating}</strong>
+              <small>${game.criticRatingCount || 0} تقييم</small>
+            </div>
+          </div>
+
+          <div class="platforms">
+            <strong>المنصات:</strong><br>
+            ${platforms}
+          </div>
+
+          ${websites ? `<div class="links">${websites}</div>` : ""}
+
+          <div class="release">
+            تاريخ الإصدار: ${escapeHTML(game.releaseDate || "غير متوفر")}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const query = input.value.trim();
+    if (!query) return;
+
+    button.disabled = true;
+    button.textContent = "جاري البحث...";
+    status.textContent = "جاري البحث في قاعدة بيانات الألعاب...";
+    results.innerHTML = "";
+
+    try {
+      const response = await fetch(
+        "/api/search?q=" + encodeURIComponent(query)
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "تعذر إكمال البحث");
+      }
+
+      if (!data.data || data.data.length === 0) {
+        status.textContent = "لم يتم العثور على ألعاب بهذا الاسم.";
+        return;
+      }
+
+      results.innerHTML = data.data.map(renderGame).join("");
+      status.textContent = `تم العثور على ${data.count} نتيجة · المصدر: IGDB`;
+
+    } catch (error) {
+      status.textContent = error.message ||
+        "حدث خطأ أثناء البحث. حاول مرة أخرى.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "بحث";
+    }
+  });
 </script>
 
 </body>
