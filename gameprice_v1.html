@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d16">
+<title>GamePrice — مقارنة أسعار الألعاب</title>
+<style>
+:root{--bg:#090b12;--panel:#121624;--panel2:#171d2d;--line:#252d42;--text:#f4f6ff;--muted:#9ba5bd;--accent:#9b7bff;--cyan:#54d7e8;--good:#6ee7b7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29204f 0,transparent 36%),radial-gradient(ellipse at 5% 35%,#102b3b 0,transparent 28%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:22px;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;color:#080b13;font-size:21px}.brand span{color:var(--cyan)}.nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:14px}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:white}.status{font-size:12px;color:var(--good);border:1px solid #6ee7b744;background:#6ee7b710;padding:7px 11px;border-radius:99px}
+.hero{text-align:center;padding:72px 0 42px}.eyebrow{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.13;margin:15px auto;max-width:800px;font-weight:950}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#b9a4ff);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;line-height:1.8;margin:0 auto 28px;max-width:650px}
+.search{display:flex;gap:10px;max-width:720px;margin:auto;padding:8px;background:#141a29;border:1px solid #343d57;border-radius:18px;box-shadow:0 18px 55px #0006}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px 14px;font:inherit}.search input::placeholder{color:#77819a}.search button{border:0;border-radius:12px;padding:0 24px;background:linear-gradient(135deg,var(--accent),#6f9dff);color:#0a0c15;font:inherit;font-weight:900;cursor:pointer}.hint{font-size:12px;color:#7e89a2;margin-top:12px}
+.section{padding:24px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.section h2{font-size:20px;margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.chip{border:1px solid var(--line);border-radius:99px;background:#111624;color:#bdc6da;padding:9px 15px;font:inherit;font-size:13px;cursor:pointer}.chip.active{background:#9b7bff1c;border-color:#9b7bff;color:#d9ceff}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#151b2a,#101521);border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.panel h3{margin:0 0 8px;font-size:18px}.panel p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}.panel .mark{width:52px;height:52px;border-radius:16px;background:#54d7e81a;color:var(--cyan);display:grid;place-items:center;font-size:24px}
+.platforms{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}.platform{background:#111624;border:1px solid var(--line);border-radius:16px;padding:17px 12px;text-align:center}.platform b{display:block;font-size:14px}.platform small{color:var(--muted);font-size:11px}
+.note{border-top:1px solid #ffffff12;padding:18px 0 28px;color:#758099;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#result{display:none;margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid #e5b85b55;background:#e5b85b0d;color:#f0d69a;font-size:14px;line-height:1.7}
+@media(max-width:720px){.nav a{display:none}.hero{padding:52px 0 32px}.panel{grid-template-columns:1fr}.platforms{grid-template-columns:repeat(2,1fr)}.platform:last-child{grid-column:span 2}.search button{padding:0 16px}.section-head{display:block}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand"><div class="logo">G</div>Game<span>Price</span></div>
+  <nav class="nav"><a href="#compare">مقارنة الأسعار</a><a href="#stores">المتاجر</a><a href="#about">عن الموقع</a></nav>
+  <div class="status">● مصادر حقيقية فقط</div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">سوق الألعاب — العالم كله في مكان واحد</div>
+    <h1>لا تدفع أكثر من اللازم.<br><em>اعثر على أفضل سعر.</em></h1>
+    <p>ابحث عن لعبتك وقارن أسعارها الرقمية بين المتاجر والدول والعملات المختلفة — مع توضيح مصدر السعر ووقت تحديثه.</p>
+    <form class="search" id="searchForm">
+      <input id="gameSearch" type="search" placeholder="اكتب اسم اللعبة..." aria-label="اسم اللعبة">
+      <button type="submit">ابحث عن لعبة</button>
+    </form>
+    <div class="hint">مقارنة الألعاب الرقمية فقط • لا أسعار تقديرية • لا نتائج غير موثقة</div>
+    <div id="result" role="status"></div>
+  </section>
+  <section class="section" id="compare">
+    <div class="section-head"><div><h2>قارن حسب المنصة</h2><p>اختر المنصة التي تريد البحث فيها.</p></div></div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-store="all">كل المنصات</button>
+      <button class="chip" data-store="Steam">Steam</button>
+      <button class="chip" data-store="PlayStation">PlayStation</button>
+      <button class="chip" data-store="Xbox">Xbox</button>
+      <button class="chip" data-store="Epic Games">Epic Games</button>
+      <button class="chip" data-store="Nintendo">Nintendo</button>
+    </div>
+    <div class="panel">
+      <div><h3>محرك مقارنة الأسعار قيد التجهيز</h3><p>واجهة الموقع جاهزة. الخطوة التالية هي ربط مصادر بيانات المتاجر والتحقق من السعر لكل دولة. لن تظهر أي أسعار حتى تصل بيانات فعلية من المصدر.</p></div>
+      <div class="mark">↗</div>
+    </div>
+    <div id="stores" class="platforms">
+      <div class="platform"><b>Steam</b><small>بيانات إقليمية متاحة</small></div>
+      <div class="platform"><b>PlayStation</b><small>بانتظار مصدر بيانات موثوق</small></div>
+      <div class="platform"><b>Xbox</b><small>بانتظار مصدر بيانات موثوق</small></div>
+      <div class="platform"><b>Epic Games</b><small>بيانات إقليمية — يلزم ربط المصدر</small></div>
+      <div class="platform"><b>Nintendo</b><small>بانتظار مصدر بيانات موثوق</small></div>
+    </div>
+  </section>
+  <footer class="note" id="about"><span>GamePrice © 2026 — مشروع مقارنة أسعار الألعاب الرقمية</span><span>كل سعر مستقبلي سيعرض مع الدولة والعملة والمصدر ووقت التحديث.</span></footer>
+</main>
+<script>
+const form=document.getElementById('searchForm');
+const input=document.getElementById('gameSearch');
+const result=document.getElementById('result');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=input.value.trim();
+  result.style.display='block';
+  result.textContent=q
+    ? `بحث عن "${q}" — لم يتم ربط مصادر الأسعار الحية بعد، لذلك لن نعرض أسعارًا غير مؤكدة.`
+    : 'اكتب اسم لعبة أولاً لبدء البحث.';
+});
+document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  const selected=btn.dataset.store;
+  result.style.display='block';
+  result.textContent=selected==='all'
+    ? 'تم اختيار كل المنصات. ستظهر النتائج بعد ربط مصادر الأسعار الحية.'
+    : `تم اختيار ${selected}. ستظهر الأسعار بعد ربط مصدر بيانات موثوق لهذه المنصة.`;
+}));
+</script>
+</body>
+</html>
