@@ -11,83 +11,6 @@ app.use(express.static(path.join(__dirname, "public")));
 let accessToken = null;
 let tokenExpiresAt = 0;
 
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-const moderationCache = new Map();
-
-// فحص سلامة أغلفة الألعاب
-async function isCoverSafe(imageUrl) {
-  if (!imageUrl || !OPENAI_API_KEY) return false;
-
-  if (moderationCache.has(imageUrl)) {
-    return moderationCache.get(imageUrl);
-  }
-
-  try {
-    const response = await fetch(
-      "https://api.openai.com/v1/moderations",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${OPENAI_API_KEY}`
-        },
-        body: JSON.stringify({
-          model: "omni-moderation-latest",
-          input: [{
-            type: "image_url",
-            image_url: { url: imageUrl }
-          }]
-        })
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("OpenAI moderation failed");
-    }
-
-    const result = await response.json();
-    const categories = result.results?.[0]?.categories || {};
-
-    const safe = categories.sexual !== true;
-
-    moderationCache.set(imageUrl, safe);
-
-    return safe;
-
-  } catch (error) {
-    console.error("Moderation error:", error.message);
-    return false;
-  }
-}
-
-// فحص جميع الأغلفة قبل إرسال الألعاب
-async function filterGameCovers(games) {
-  let index = 0;
-
-  const workers = Array.from(
-    { length: Math.min(4, games.length) },
-    async () => {
-      while (index < games.length) {
-        const current = index++;
-
-        if (!games[current].cover) continue;
-
-        const safe = await isCoverSafe(games[current].cover);
-
-        games[current].coverBlocked = !safe;
-
-        if (!safe) {
-          games[current].cover = null;
-        }
-      }
-    }
-  );
-
-  await Promise.all(workers);
-
-  return games;
-}
-
 // الحصول على رمز Twitch
 async function getAccessToken() {
   if (accessToken && Date.now() < tokenExpiresAt) {
@@ -155,8 +78,6 @@ function formatGames(games) {
         )
       : null,
 
-    coverBlocked: false,
-
     platforms: (game.platforms || []).map(p => p.name),
 
     websites: (game.websites || []).map(w => ({
@@ -166,7 +87,7 @@ function formatGames(games) {
   }));
 }
 
-// جلب الألعاب من IGDB وفحص صورها
+// جلب الألعاب من IGDB بدون فلتر الصور
 async function getGames(query) {
   const token = await getAccessToken();
 
@@ -188,9 +109,8 @@ async function getGames(query) {
   }
 
   const rawGames = await response.json();
-  const games = formatGames(rawGames);
 
-  return await filterGameCovers(games);
+  return formatGames(rawGames);
 }
 
 // البحث عن الألعاب
@@ -276,15 +196,13 @@ app.get("/api/discover", async (req, res) => {
   }
 });
 
-// اختبار حالة الموقع ومفتاح الفحص
+// اختبار حالة الموقع
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
     project: "GameScope",
     server: "running",
-    imageModeration: OPENAI_API_KEY
-      ? "enabled"
-      : "disabled"
+    imageModeration: "disabled"
   });
 });
 
