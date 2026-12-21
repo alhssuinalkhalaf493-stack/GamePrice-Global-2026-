@@ -11,7 +11,6 @@ app.use(express.static(path.join(__dirname, "public")));
 let accessToken = null;
 let tokenExpiresAt = 0;
 
-// الحصول على رمز الدخول من Twitch
 async function getAccessToken() {
   if (accessToken && Date.now() < tokenExpiresAt) {
     return accessToken;
@@ -46,14 +45,60 @@ async function getAccessToken() {
   }
 
   const data = await response.json();
-
   accessToken = data.access_token;
   tokenExpiresAt = Date.now() + (data.expires_in - 60) * 1000;
 
   return accessToken;
 }
 
-// البحث عن الألعاب في IGDB
+function formatGames(games) {
+  return games.map(game => ({
+    id: game.id,
+    name: game.name || "غير معروف",
+    summary: game.summary || "",
+    releaseDate: game.first_release_date
+      ? new Date(game.first_release_date * 1000)
+          .toISOString().slice(0, 10)
+      : null,
+    playerRating: game.rating ?? null,
+    playerRatingCount: game.rating_count ?? 0,
+    criticRating: game.aggregated_rating ?? null,
+    criticRatingCount: game.aggregated_rating_count ?? 0,
+    cover: game.cover?.url
+      ? "https:" + game.cover.url.replace("t_thumb", "t_cover_big")
+      : null,
+    platforms: (game.platforms || []).map(p => p.name),
+    websites: (game.websites || []).map(w => ({
+      url: w.url,
+      type: w.type
+    }))
+  }));
+}
+
+async function getGames(query) {
+  const token = await getAccessToken();
+
+  const response = await fetch(
+    "https://api.igdb.com/v4/games",
+    {
+      method: "POST",
+      headers: {
+        "Client-ID": process.env.TWITCH_CLIENT_ID,
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "text/plain"
+      },
+      body: query
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("IGDB request failed");
+  }
+
+  return formatGames(await response.json());
+}
+
+// البحث عن الألعاب بالاسم
 app.get("/api/search", async (req, res) => {
   const query = String(req.query.q || "").trim();
 
@@ -65,84 +110,71 @@ app.get("/api/search", async (req, res) => {
   }
 
   try {
-    const token = await getAccessToken();
     const safeQuery = query
       .replace(/\\/g, "\\\\")
       .replace(/"/g, '\\"');
 
-    const igdbQuery = `
+    const games = await getGames(`
       search "${safeQuery}";
       fields
-        name,
-        summary,
-        first_release_date,
-        rating,
-        rating_count,
-        aggregated_rating,
-        aggregated_rating_count,
-        cover.url,
-        platforms.name,
-        websites.url,
-        websites.type;
+        name, summary, first_release_date,
+        rating, rating_count,
+        aggregated_rating, aggregated_rating_count,
+        cover.url, platforms.name,
+        websites.url, websites.type;
       limit 20;
-    `;
-
-    const response = await fetch(
-      "https://api.igdb.com/v4/games",
-      {
-        method: "POST",
-        headers: {
-          "Client-ID": process.env.TWITCH_CLIENT_ID,
-          "Authorization": `Bearer ${token}`,
-          "Content-Type": "text/plain"
-        },
-        body: igdbQuery
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("IGDB request failed");
-    }
-
-    const games = await response.json();
-
-    const results = games.map(game => ({
-      id: game.id,
-      name: game.name || "غير معروف",
-      summary: game.summary || "",
-      releaseDate: game.first_release_date
-        ? new Date(game.first_release_date * 1000)
-            .toISOString()
-            .slice(0, 10)
-        : null,
-      playerRating: game.rating ?? null,
-      playerRatingCount: game.rating_count ?? 0,
-      criticRating: game.aggregated_rating ?? null,
-      criticRatingCount: game.aggregated_rating_count ?? 0,
-      cover: game.cover?.url
-        ? "https:" + game.cover.url.replace("t_thumb", "t_cover_big")
-        : null,
-      platforms: (game.platforms || []).map(p => p.name),
-      websites: (game.websites || []).map(w => ({
-        url: w.url,
-        type: w.type
-      }))
-    }));
+    `);
 
     res.json({
       success: true,
       source: "IGDB",
-      attribution: "Game data provided by IGDB.com",
-      count: results.length,
-      data: results
+      count: games.length,
+      data: games
     });
 
   } catch (error) {
-    console.error("Game search error:", error.message);
-
+    console.error("Search error:", error.message);
     res.status(502).json({
       success: false,
-      message: "تعذر جلب الألعاب. تحقق من إعدادات API وحاول مجددًا."
+      message: "تعذر جلب الألعاب."
+    });
+  }
+});
+
+// اكتشاف الألعاب الأعلى تقييمًا
+app.get("/api/discover", async (req, res) => {
+  try {
+    const offset = Math.max(
+      0,
+      Math.min(1000, parseInt(req.query.offset, 10) || 0)
+    );
+
+    const games = await getGames(`
+      fields
+        name, summary, first_release_date,
+        rating, rating_count,
+        aggregated_rating, aggregated_rating_count,
+        cover.url, platforms.name,
+        websites.url, websites.type;
+      where cover != null & rating != null;
+      sort rating desc;
+      limit 20;
+      offset ${offset};
+    `);
+
+    res.json({
+      success: true,
+      source: "IGDB",
+      count: games.length,
+      offset,
+      data: games
+    });
+
+  } catch (error) {
+    console.error("Discover error:", error.message);
+    res.status(502).json({
+      success: false,
+      message: "تعذر اكتشاف الألعاب حاليًا."
     });
   }
 });
@@ -159,8 +191,13 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`GameScope running on port ${PORT}`);
+app.get("/sitemap.xml", (req, res) => {
+  res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://gameprice-global-2026.onrender.com/</loc>
+  </url>
+</urlset>`);
 });
 
 app.get("/google9808e04e92dfe4e5.html", (req, res) => {
@@ -169,11 +206,6 @@ app.get("/google9808e04e92dfe4e5.html", (req, res) => {
   );
 });
 
-app.get("/sitemap.xml", (req, res) => {
-  res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gameprice-global-2026.onrender.com/</loc>
-  </url>
-</urlset>`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`GameScope running on port ${PORT}`);
 });
