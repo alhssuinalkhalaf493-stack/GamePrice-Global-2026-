@@ -168,3 +168,12 @@ app.get("/google9808e04e92dfe4e5.html", (req, res) => {
     "google-site-verification: google9808e04e92dfe4e5.html"
   );
 });
+
+app.get("/sitemap.xml", (req, res) => {
+  res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://gameprice-global-2026.onrender.com/</loc>
+  </url>
+</urlset>`);
+});
