@@ -162,3 +162,9 @@ app.get("/", (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`GameScope running on port ${PORT}`);
 });
+
+app.get("/google9808e04e92dfe4e5.html", (req, res) => {
+  res.type("text").send(
+    "google-site-verification: google9808e04e92dfe4e5.html"
+  );
+});
