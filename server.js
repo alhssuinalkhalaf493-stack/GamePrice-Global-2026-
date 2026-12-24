@@ -87,7 +87,7 @@ function formatGames(games) {
   }));
 }
 
-// جلب الألعاب من IGDB بدون فلتر الصور
+// جلب الألعاب من IGDB
 async function getGames(query) {
   const token = await getAccessToken();
 
@@ -211,14 +211,26 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// Sitemap
+// Sitemap - خريطة الموقع
 app.get("/sitemap.xml", (req, res) => {
-  res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>
+  const baseUrl = "https://gameprice-global-2026.onrender.com";
+
+  const pages = [
+    "/",
+    "/about.html",
+    "/contact.html",
+    "/privacy.html",
+    "/articles.html"
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gameprice-global-2026.onrender.com/</loc>
-  </url>
-</urlset>`);
+${pages.map(page => `  <url>
+    <loc>${baseUrl}${page}</loc>
+  </url>`).join("\n")}
+</urlset>`;
+
+  res.status(200).type("application/xml").send(xml);
 });
 
 // Google verification
