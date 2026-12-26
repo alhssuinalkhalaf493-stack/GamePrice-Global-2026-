@@ -5,69 +5,312 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b12">
+<meta name="description" content="GameScope مكتبة عربية لاكتشاف ألعاب الفيديو والبحث عنها ومعرفة تقييمات اللاعبين والنقاد والمنصات وتواريخ الإصدار.">
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3591281024475844"
-     crossorigin="anonymous"></script>
+crossorigin="anonymous"></script>
 
-<title>GameScope | مكتبة الألعاب</title>
+<title>GameScope | مكتبة الألعاب واكتشاف ألعاب الفيديو</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b12;color:#f4f5fa;font-family:Arial,sans-serif}
-header{background:#0d101a;border-bottom:1px solid #252a3b;padding:20px 5%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:28px;font-weight:bold;color:#9a8bff}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:#090b12;
+ color:#f4f5fa;
+ font-family:Arial,sans-serif;
+ line-height:1.7
+}
+
+header{
+ background:#0d101a;
+ border-bottom:1px solid #252a3b;
+ padding:20px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between
+}
+
+.logo{
+ font-size:28px;
+ font-weight:bold;
+ color:#9a8bff
+}
+
 .tag{font-size:13px;color:#9298aa}
-main{max-width:1400px;width:92%;margin:30px auto}
-.hero{text-align:center;margin-bottom:35px}
+
+main{
+ max-width:1400px;
+ width:92%;
+ margin:30px auto
+}
+
+.hero{
+ text-align:center;
+ margin-bottom:35px
+}
+
 .hero h1{font-size:30px;margin-bottom:10px}
-.hero p{color:#9298aa;font-size:14px}
-.search{display:flex;gap:10px;max-width:650px;margin:22px auto}
-input{flex:1;min-width:0;padding:15px;border-radius:11px;border:1px solid #30354b;background:#151927;color:white;font-size:15px;outline:none}
+
+.hero p{
+ color:#b2b7c7;
+ font-size:15px
+}
+
+.search{
+ display:flex;
+ gap:10px;
+ max-width:650px;
+ margin:22px auto
+}
+
+input{
+ flex:1;
+ min-width:0;
+ padding:15px;
+ border-radius:11px;
+ border:1px solid #30354b;
+ background:#151927;
+ color:white;
+ font-size:15px;
+ outline:none
+}
+
 input:focus{border-color:#8b7cff}
-button{border:0;border-radius:10px;padding:13px 20px;background:#7565ee;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
+
+button{
+ border:0;
+ border-radius:10px;
+ padding:13px 20px;
+ background:#7565ee;
+ color:white;
+ font-weight:bold;
+ cursor:pointer
+}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
 .section{margin:38px 0}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:17px
+}
+
 .section-head h2{font-size:21px;margin:0}
-.section-head p{font-size:12px;color:#9298aa;margin:6px 0 0}
+
+.section-head p{
+ font-size:12px;
+ color:#9298aa;
+ margin:6px 0 0
+}
+
 .secondary{background:#20263a;color:#d4ceff}
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:155px;gap:15px;overflow-x:auto;padding:5px 2px 15px;scrollbar-width:thin;scrollbar-color:#51468f #151927}
-.game{min-width:0;cursor:pointer;transition:.2s}
+
+.shelf{
+ display:grid;
+ grid-auto-flow:column;
+ grid-auto-columns:155px;
+ gap:15px;
+ overflow-x:auto;
+ padding:5px 2px 15px;
+ scrollbar-width:thin;
+ scrollbar-color:#51468f #151927
+}
+
+.game{
+ min-width:0;
+ cursor:pointer;
+ transition:.2s
+}
+
 .game:hover{transform:translateY(-5px)}
-.poster{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:11px;background:#202538;display:block;border:1px solid #292f44}
-.game-name{font-size:14px;font-weight:bold;margin:9px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.poster{
+ width:100%;
+ aspect-ratio:3/4;
+ object-fit:cover;
+ border-radius:11px;
+ background:#202538;
+ display:block;
+ border:1px solid #292f44
+}
+
+.game-name{
+ font-size:14px;
+ font-weight:bold;
+ margin:9px 0 5px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis
+}
+
 .game-rating{font-size:12px;color:#a797ff}
-#status,#discoverStatus{text-align:center;color:#aab0c2;margin:18px 0;font-size:13px}
-#searchSection[hidden],#discoverSection[hidden]{display:none}
-#searchResults{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
-#details{margin-top:25px;background:#141827;border:1px solid #30354b;border-radius:15px;padding:20px;display:none}
-.detail-layout{display:grid;grid-template-columns:220px 1fr;gap:22px}
-.detail-cover{width:100%;border-radius:12px}
+
+#status,#discoverStatus{
+ text-align:center;
+ color:#aab0c2;
+ margin:18px 0;
+ font-size:13px
+}
+
+#searchSection[hidden],
+#discoverSection[hidden]{display:none}
+
+#searchResults{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ gap:17px
+}
+
+#details{
+ margin-top:25px;
+ background:#141827;
+ border:1px solid #30354b;
+ border-radius:15px;
+ padding:20px;
+ display:none
+}
+
+.detail-layout{
+ display:grid;
+ grid-template-columns:220px 1fr;
+ gap:22px
+}
+
+.detail-cover{
+ width:100%;
+ border-radius:12px
+}
+
 .detail-info h2{margin-top:0}
-.detail-info p{color:#b5bbcb;line-height:1.8;font-size:14px}
-.detail-ratings{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
-.detail-rating{background:#20263a;border-radius:9px;padding:12px;font-size:13px}
-.detail-rating strong{display:block;color:#a797ff;font-size:20px;margin-top:5px}
-.detail-platforms{font-size:13px;color:#c5c9d7;line-height:2}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.links a{background:#292546;color:#c5baff;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:12px}
+
+.detail-info p{
+ color:#b5bbcb;
+ line-height:1.9;
+ font-size:14px
+}
+
+.detail-ratings{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:15px 0
+}
+
+.detail-rating{
+ background:#20263a;
+ border-radius:9px;
+ padding:12px;
+ font-size:13px
+}
+
+.detail-rating strong{
+ display:block;
+ color:#a797ff;
+ font-size:20px;
+ margin-top:5px
+}
+
+.detail-platforms{
+ font-size:13px;
+ color:#c5c9d7;
+ line-height:2
+}
+
+.links{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:14px
+}
+
+.links a{
+ background:#292546;
+ color:#c5baff;
+ padding:9px 12px;
+ border-radius:8px;
+ text-decoration:none;
+ font-size:12px
+}
+
 .close{background:#30354b;margin-top:15px}
-footer{text-align:center;padding:30px;color:#9298aa;border-top:1px solid #202333;font-size:12px;margin-top:50px}
-footer a{color:#a797ff}
-@media(min-width:1000px){.shelf{grid-auto-columns:175px}}
+
+.info-section{
+ background:#141827;
+ border:1px solid #252a3b;
+ border-radius:15px;
+ padding:24px;
+ margin:35px 0
+}
+
+.info-section h2{
+ color:#c5baff;
+ font-size:21px;
+ margin:0 0 12px
+}
+
+.info-section h3{
+ color:#e5e1ff;
+ font-size:17px;
+ margin:23px 0 8px
+}
+
+.info-section p{
+ color:#c0c5d3;
+ font-size:14px;
+ line-height:2;
+ margin:8px 0
+}
+
+.info-section ul{
+ color:#c0c5d3;
+ font-size:14px;
+ line-height:2.2;
+ padding-right:22px
+}
+
+footer{
+ text-align:center;
+ padding:30px 15px;
+ color:#9298aa;
+ border-top:1px solid #202333;
+ margin-top:45px;
+ font-size:13px;
+ line-height:2
+}
+
+footer a{
+ color:#a797ff;
+ text-decoration:none
+}
+
+footer a:hover{text-decoration:underline}
+
+@media(min-width:1000px){
+ .shelf{grid-auto-columns:175px}
+}
+
 @media(max-width:600px){
-header{padding:17px 4%}
-.logo{font-size:23px}
-.tag{font-size:11px}
-main{width:94%;margin:25px auto}
-.hero h1{font-size:25px}
-.search{flex-direction:column}
-.search button{padding:14px}
-.shelf{grid-auto-columns:125px;gap:11px}
-.section-head h2{font-size:18px}
-.detail-layout{grid-template-columns:110px 1fr;gap:13px}
-#details{padding:13px}
+ header{padding:17px 4%}
+ .logo{font-size:23px}
+ .tag{font-size:11px}
+ main{width:94%;margin:25px auto}
+ .hero h1{font-size:25px}
+ .search{flex-direction:column}
+ .search button{padding:14px}
+ .shelf{grid-auto-columns:125px;gap:11px}
+ .section-head h2{font-size:18px}
+ .detail-layout{grid-template-columns:110px 1fr;gap:13px}
+ #details{padding:13px}
+ .info-section{padding:17px}
 }
 </style>
 </head>
@@ -75,68 +318,164 @@ main{width:94%;margin:25px auto}
 <body>
 
 <header>
-  <div class="logo">GameScope</div>
-  <div class="tag">مكتبتك لاكتشاف الألعاب 🎮</div>
+ <div class="logo">GameScope</div>
+ <div class="tag">مكتبتك لاكتشاف الألعاب 🎮</div>
 </header>
 
 <main>
 
 <section class="hero">
-  <h1>اكتشف عالم الألعاب</h1>
-  <p>ابحث عن لعبتك المفضلة أو اكتشف ألعابًا جديدة.</p>
-  <form class="search" id="searchForm">
-    <input id="searchInput" type="search" placeholder="ابحث عن لعبة..." required>
-    <button id="searchButton">بحث</button>
-  </form>
+ <h1>اكتشف عالم الألعاب</h1>
+ <p>ابحث عن لعبتك المفضلة، واستكشف معلومات الألعاب وتقييماتها ومنصاتها.</p>
+
+ <form class="search" id="searchForm">
+  <input id="searchInput" type="search"
+   placeholder="ابحث عن لعبة..." required
+   aria-label="ابحث عن لعبة">
+  <button id="searchButton" type="submit">بحث</button>
+ </form>
 </section>
 
 <section id="discoverSection">
 
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <h2>✨ ألعاب مقترحة</h2>
-        <p>اكتشف ألعابًا جديدة من قاعدة بيانات IGDB</p>
-      </div>
-      <button class="secondary" id="randomButton">لعبة عشوائية</button>
-    </div>
-    <div class="shelf" id="recommended"></div>
-  </section>
+ <section class="section">
+  <div class="section-head">
+   <div>
+    <h2>🎮 ألعاب من المكتبة</h2>
+    <p>استعرض ألعاب الفيديو المتاحة في قاعدة بيانات IGDB</p>
+   </div>
+   <button class="secondary" id="randomButton" type="button">
+    لعبة عشوائية
+   </button>
+  </div>
+  <div class="shelf" id="recommended"></div>
+ </section>
 
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <h2>🏆 الأعلى تقييمًا</h2>
-        <p>مرتبة حسب تقييم اللاعبين في IGDB</p>
-      </div>
-      <button class="secondary" id="moreButton">ألعاب أخرى</button>
-    </div>
-    <div class="shelf" id="topGames"></div>
-  </section>
+ <section class="section">
+  <div class="section-head">
+   <div>
+    <h2>🕹️ المزيد من الألعاب</h2>
+    <p>اكتشف ألعابًا إضافية من المكتبة</p>
+   </div>
+   <button class="secondary" id="moreButton" type="button">
+    ألعاب أخرى
+   </button>
+  </div>
+  <div class="shelf" id="topGames"></div>
+ </section>
 
-  <div id="discoverStatus">جاري تحميل مكتبة الألعاب...</div>
+ <div id="discoverStatus" role="status">
+  جاري تحميل مكتبة الألعاب...
+ </div>
 </section>
 
 <section id="searchSection" hidden>
-  <div class="section-head">
-    <h2>نتائج البحث</h2>
-    <button class="secondary" id="backButton">العودة للمكتبة</button>
-  </div>
-  <div id="status"></div>
-  <div id="searchResults"></div>
+ <div class="section-head">
+  <h2>نتائج البحث</h2>
+  <button class="secondary" id="backButton" type="button">
+   العودة للمكتبة
+  </button>
+ </div>
+ <div id="status" role="status"></div>
+ <div id="searchResults"></div>
 </section>
 
 <section id="details">
-  <div id="detailContent"></div>
-  <button class="close" id="closeDetails">إغلاق التفاصيل</button>
+ <div id="detailContent"></div>
+ <button class="close" id="closeDetails" type="button">
+  إغلاق التفاصيل
+ </button>
+</section>
+
+<!-- محتوى تعريفي وأدلة للزوار -->
+<section class="info-section">
+
+ <h2>ما هو GameScope؟</h2>
+ <p>
+  GameScope منصة عربية لاكتشاف ألعاب الفيديو والتعرّف على معلوماتها.
+  تتيح المكتبة البحث عن الألعاب واستعراض أوصافها وتقييمات اللاعبين
+  والنقاد، بالإضافة إلى معرفة المنصات التي صدرت عليها الألعاب
+  وتواريخ إصدارها عندما تكون هذه البيانات متاحة.
+ </p>
+
+ <h3>كيف تستخدم مكتبة الألعاب؟</h3>
+ <p>
+  اكتب اسم اللعبة في مربع البحث للوصول إلى معلوماتها. ويمكنك أيضًا
+  استعراض الألعاب الموجودة في المكتبة واختيار أي لعبة لفتح صفحة
+  تفاصيلها. ستجد في التفاصيل وصف اللعبة وتقييماتها والمنصات
+  وتاريخ الإصدار وروابط المواقع الرسمية عند توفرها.
+ </p>
+
+ <h3>كيف تختار لعبة مناسبة لك؟</h3>
+ <p>
+  قبل اختيار لعبة جديدة، فكّر في نوع التجربة التي تبحث عنها.
+  تختلف الألعاب في أسلوب اللعب وطريقة تقديم القصة ومستوى التحدي
+  وطبيعة العالم الذي تدور فيه الأحداث.
+ </p>
+ <ul>
+  <li>ألعاب الأكشن تركز على المواجهات والحركة وسرعة التفاعل.</li>
+  <li>ألعاب المغامرات تهتم بالاستكشاف والتقدم داخل العالم.</li>
+  <li>ألعاب الرياضة تحاكي أنشطة ومنافسات رياضية مختلفة.</li>
+  <li>ألعاب تقمص الأدوار تتيح تطوير الشخصيات واتخاذ القرارات.</li>
+  <li>ألعاب الاستراتيجية تعتمد على التخطيط وإدارة الموارد.</li>
+ </ul>
+ <p>
+  بعد تحديد النوع الذي يناسبك، تحقق من المنصة التي تدعمها اللعبة
+  واقرأ وصفها واطلع على تقييماتها قبل اتخاذ قرارك.
+ </p>
+
+ <h3>ما الفرق بين تقييم اللاعبين وتقييم النقاد؟</h3>
+ <p>
+  تقييم اللاعبين يعكس آراء المستخدمين الذين قيّموا اللعبة،
+  بينما يعكس تقييم النقاد آراء المراجعين المتخصصين.
+  قد يختلف التقييمان لأن كل مجموعة تنظر إلى اللعبة من زاوية مختلفة.
+  لذلك من الأفضل الاطلاع على التقييمين مع قراءة وصف اللعبة،
+  وعدم الاعتماد على رقم واحد فقط.
+ </p>
+
+ <h3>ما معنى المنصات وتاريخ الإصدار؟</h3>
+ <p>
+  المنصات هي الأجهزة أو الأنظمة التي تتوفر عليها اللعبة، مثل
+  الحاسب الشخصي وأجهزة PlayStation وXbox وNintendo.
+  أما تاريخ الإصدار فهو التاريخ الذي صدرت فيه اللعبة رسميًا،
+  وقد تختلف مواعيد الإصدار بين المنصات أو المناطق.
+ </p>
+
+ <h3>من أين يحصل GameScope على معلومات الألعاب؟</h3>
+ <p>
+  يستخدم GameScope قاعدة بيانات IGDB للحصول على معلومات الألعاب.
+  تختلف البيانات المتاحة من لعبة إلى أخرى؛ فقد يتوفر وصف اللعبة
+  دون تقييم، أو قد لا تتوفر بعض المنصات أو تواريخ الإصدار.
+  لذلك نعرض المعلومات المتاحة في قاعدة البيانات فقط.
+ </p>
+
+ <h3>هل جميع معلومات الألعاب متوفرة؟</h3>
+ <p>
+  لا، قد تكون بعض المعلومات غير متوفرة لبعض الألعاب.
+  عندما لا تتوفر معلومة معينة، قد تظهر على أنها غير متوفرة.
+  كما أن المعلومات والتقييمات قد تتغير مع تحديث قاعدة البيانات.
+ </p>
+
 </section>
 
 </main>
 
 <footer>
-  بيانات الألعاب مقدمة من
-  <a href="https://www.igdb.com/" target="_blank" rel="noopener">IGDB</a>
-  · GameScope
+ <p>
+  مصدر بيانات الألعاب:
+  <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">
+   IGDB
+  </a>
+ </p>
+
+ <nav aria-label="روابط الموقع">
+  <a href="/about.html">من نحن</a> |
+  <a href="/contact.html">اتصل بنا</a> |
+  <a href="/privacy.html">سياسة الخصوصية</a> |
+  <a href="/articles.html">مقالات الألعاب</a>
+ </nav>
+
+ <p>© GameScope - جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
@@ -148,116 +487,180 @@ let busy=false;
 
 function safe(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
  })[c]);
 }
 
 function rating(game){
  return game.playerRating!=null
- ? Number(game.playerRating).toFixed(1)+"/100"
- : "غير متوفر";
+  ? Number(game.playerRating).toFixed(1)+"/100"
+  : "غير متوفر";
 }
 
 function card(game){
  const cover=game.cover
- ? `<img class="poster" src="${safe(game.cover)}" alt="${safe(game.name)}" loading="lazy">`
- : `<div class="poster"></div>`;
+  ? `<img class="poster" src="${safe(game.cover)}"
+       alt="غلاف لعبة ${safe(game.name)}" loading="lazy">`
+  : `<div class="poster" role="img"
+       aria-label="لا تتوفر صورة للعبة ${safe(game.name)}"></div>`;
 
  return `
- <article class="game" data-id="${safe(game.id)}">
- ${cover}
- <div class="game-name">${safe(game.name)}</div>
- <div class="game-rating">★ ${rating(game)}</div>
+ <article class="game" data-id="${safe(game.id)}" tabindex="0"
+  role="button" aria-label="عرض تفاصيل ${safe(game.name)}">
+  ${cover}
+  <div class="game-name">${safe(game.name)}</div>
+  <div class="game-rating">★ ${rating(game)}</div>
  </article>`;
 }
 
 function drawShelf(element,games){
- $(element).innerHTML=games.map(card).join("");
+ $(element).innerHTML=games.length
+  ? games.map(card).join("")
+  : `<p style="color:#9298aa">لا توجد ألعاب إضافية للعرض حاليًا.</p>`;
 }
 
 function showDetails(game){
  const cover=game.cover
- ? `<img class="detail-cover" src="${safe(game.cover)}" alt="${safe(game.name)}">`
- : `<div class="detail-cover"></div>`;
+  ? `<img class="detail-cover" src="${safe(game.cover)}"
+       alt="غلاف لعبة ${safe(game.name)}">`
+  : `<div class="detail-cover"></div>`;
 
  const sites=(game.websites||[])
- .filter(s=>s.url&&/^https?:\/\//i.test(s.url))
- .map(s=>`<a href="${safe(s.url)}" target="_blank" rel="noopener noreferrer">زيارة الموقع</a>`)
- .join("");
+  .filter(s=>s.url&&/^https?:\/\//i.test(s.url))
+  .map(s=>`<a href="${safe(s.url)}" target="_blank"
+       rel="noopener noreferrer">زيارة الموقع الرسمي</a>`)
+  .join("");
 
  $("detailContent").innerHTML=`
  <div class="detail-layout">
- ${cover}
- <div class="detail-info">
- <h2>${safe(game.name)}</h2>
- <p>${safe(game.summary||"لا يوجد وصف متاح لهذه اللعبة.")}</p>
- <div class="detail-ratings">
- <div class="detail-rating">تقييم اللاعبين<strong>${rating(game)}</strong><small>${game.playerRatingCount||0} تقييم</small></div>
- <div class="detail-rating">تقييم النقاد<strong>${game.criticRating!=null?Number(game.criticRating).toFixed(1)+"/100":"غير متوفر"}</strong><small>${game.criticRatingCount||0} تقييم</small></div>
- </div>
- <div class="detail-platforms">
- <strong>المنصات:</strong><br>
- ${game.platforms?.length?game.platforms.map(safe).join("، "):"غير متوفر"}
- <br><strong>تاريخ الإصدار:</strong> ${safe(game.releaseDate||"غير متوفر")}
- </div>
- ${sites?`<div class="links">${sites}</div>`:""}
- </div>
+  ${cover}
+  <div class="detail-info">
+   <h2>${safe(game.name)}</h2>
+
+   <p>${safe(game.summary||"لا يوجد وصف متاح لهذه اللعبة.")}</p>
+
+   <div class="detail-ratings">
+    <div class="detail-rating">
+     تقييم اللاعبين
+     <strong>${rating(game)}</strong>
+     <small>${Number(game.playerRatingCount)||0} تقييم</small>
+    </div>
+
+    <div class="detail-rating">
+     تقييم النقاد
+     <strong>
+      ${game.criticRating!=null
+       ? Number(game.criticRating).toFixed(1)+"/100"
+       : "غير متوفر"}
+     </strong>
+     <small>${Number(game.criticRatingCount)||0} تقييم</small>
+    </div>
+   </div>
+
+   <div class="detail-platforms">
+    <strong>المنصات:</strong><br>
+    ${game.platforms?.length
+     ? game.platforms.map(safe).join("، ")
+     : "غير متوفر"}
+
+    <br>
+    <strong>تاريخ الإصدار:</strong>
+    ${safe(game.releaseDate||"غير متوفر")}
+   </div>
+
+   ${sites?`<div class="links">${sites}</div>`:""}
+  </div>
  </div>`;
 
  $("details").style.display="block";
  $("details").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-document.addEventListener("click",event=>{
- const item=event.target.closest(".game");
- if(!item)return;
+function openGameFromCard(item){
  const game=allGames.find(g=>String(g.id)===item.dataset.id);
  if(game)showDetails(game);
+}
+
+document.addEventListener("click",event=>{
+ const item=event.target.closest(".game");
+ if(item)openGameFromCard(item);
+});
+
+document.addEventListener("keydown",event=>{
+ const item=event.target.closest(".game");
+ if(item&&(event.key==="Enter"||event.key===" ")){
+  event.preventDefault();
+  openGameFromCard(item);
+ }
 });
 
 async function fetchDiscover(offset){
  const response=await fetch("/api/discover?offset="+offset);
  const data=await response.json();
- if(!response.ok||!data.success)throw new Error(data.message||"تعذر جلب الألعاب");
+
+ if(!response.ok||!data.success){
+  throw new Error(data.message||"تعذر جلب الألعاب");
+ }
+
  return data.data||[];
 }
 
 async function loadLibrary(){
  $("discoverStatus").textContent="جاري تحميل الألعاب...";
+
  try{
   const games=await fetchDiscover(0);
+
   allGames=games;
+
   drawShelf("recommended",games.slice(0,12));
-  drawShelf("topGames",games.slice(0,12));
+  drawShelf("topGames",games.slice(12));
+
   topOffset=games.length;
+
   $("discoverStatus").textContent=games.length
-   ? "تم تحميل الألعاب من IGDB."
-   : "لم يتم العثور على ألعاب.";
+   ? `تم تحميل ${games.length} لعبة من قاعدة بيانات IGDB.`
+   : "لم يتم العثور على ألعاب حاليًا.";
+
  }catch(error){
-  $("discoverStatus").textContent=error.message;
+  $("discoverStatus").textContent=
+   "تعذر تحميل الألعاب حاليًا. حاول مرة أخرى لاحقًا.";
  }
 }
 
 async function loadMore(){
  if(busy)return;
+
  busy=true;
  $("moreButton").disabled=true;
  $("discoverStatus").textContent="جاري تحميل المزيد...";
+
  try{
   const games=await fetchDiscover(topOffset);
+
   if(!games.length){
-   $("discoverStatus").textContent="لا توجد ألعاب إضافية حاليًا.";
+   $("discoverStatus").textContent=
+    "لا توجد ألعاب إضافية متاحة حاليًا.";
    return;
   }
+
   allGames.push(...games);
-  const current=allGames.slice(0,12);
-  const extra=allGames.slice(12);
-  drawShelf("recommended",current);
-  drawShelf("topGames",extra.length?extra:current);
+
+  drawShelf("recommended",allGames.slice(0,12));
+  drawShelf("topGames",allGames.slice(12));
+
   topOffset+=games.length;
-  $("discoverStatus").textContent="تم تحميل المزيد من الألعاب.";
+
+  $("discoverStatus").textContent=
+   `تم تحميل ${allGames.length} لعبة من المكتبة.`;
+
  }catch(error){
-  $("discoverStatus").textContent=error.message;
+  $("discoverStatus").textContent=
+   "تعذر تحميل المزيد من الألعاب. حاول مرة أخرى لاحقًا.";
  }finally{
   busy=false;
   $("moreButton").disabled=false;
@@ -266,30 +669,45 @@ async function loadMore(){
 
 $("searchForm").addEventListener("submit",async event=>{
  event.preventDefault();
+
  const query=$("searchInput").value.trim();
  if(!query)return;
 
  $("searchButton").disabled=true;
  $("searchButton").textContent="جاري البحث...";
+
  $("discoverSection").hidden=true;
  $("searchSection").hidden=false;
+
  $("searchResults").innerHTML="";
  $("status").textContent="جاري البحث...";
 
  try{
-  const response=await fetch("/api/search?q="+encodeURIComponent(query));
+  const response=await fetch(
+   "/api/search?q="+encodeURIComponent(query)
+  );
+
   const data=await response.json();
-  if(!response.ok||!data.success)throw new Error(data.message||"تعذر البحث");
+
+  if(!response.ok||!data.success){
+   throw new Error(data.message||"تعذر البحث");
+  }
 
   const games=data.data||[];
+
   allGames.push(...games);
 
-  $("searchResults").innerHTML=games.map(card).join("");
+  $("searchResults").innerHTML=games.length
+   ? games.map(card).join("")
+   : "";
+
   $("status").textContent=games.length
-   ? `تم العثور على ${games.length} لعبة · IGDB`
-   : "لم يتم العثور على نتائج.";
+   ? `تم العثور على ${games.length} لعبة من IGDB.`
+   : "لم يتم العثور على نتائج لهذا البحث.";
+
  }catch(error){
-  $("status").textContent=error.message;
+  $("status").textContent=
+   "تعذر تنفيذ البحث حاليًا. حاول مرة أخرى لاحقًا.";
  }finally{
   $("searchButton").disabled=false;
   $("searchButton").textContent="بحث";
@@ -299,6 +717,7 @@ $("searchForm").addEventListener("submit",async event=>{
 $("backButton").addEventListener("click",()=>{
  $("searchSection").hidden=true;
  $("discoverSection").hidden=false;
+ $("details").style.display="none";
 });
 
 $("closeDetails").addEventListener("click",()=>{
@@ -309,21 +728,21 @@ $("moreButton").addEventListener("click",loadMore);
 
 $("randomButton").addEventListener("click",()=>{
  if(!allGames.length){
-  $("discoverStatus").textContent="انتظر تحميل الألعاب أولًا.";
+  $("discoverStatus").textContent=
+   "انتظر تحميل الألعاب أولًا.";
   return;
  }
- showDetails(allGames[Math.floor(Math.random()*allGames.length)]);
+
+ const game=allGames[
+  Math.floor(Math.random()*allGames.length)
+ ];
+
+ showDetails(game);
 });
 
 loadLibrary();
 </script>
 
-<footer style="text-align:center;padding:25px;background:#121522;margin-top:40px;line-height:2">
-  <a href="/about.html">من نحن</a> |
-  <a href="/contact.html">اتصل بنا</a> |
-  <a href="/privacy.html">سياسة الخصوصية</a>
-  <p style="color:#999">© GameScope - جميع الحقوق محفوظة</p>
-</footer>
-<a href="/articles.html">مقالات الألعاب</a>
 </body>
 </html>
+ 
